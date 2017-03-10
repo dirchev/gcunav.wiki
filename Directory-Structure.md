@@ -64,3 +64,13 @@ module.exports = function (helpers) {
 ```
 
 every time when user hits `example.com/welcome` he/she will see the text `Welcome to our website
+
+## `server/models`
+
+Contains all of the DB models. They will be used in the API. 
+
+---
+
+For example if user wants to see all cafes in campus, he will hit `example.com/places?category=cafes`
+
+This will activate the `server/http/routes/places.js` file. It will get the places needed using the `places` model, calling a method `Places.getByCategory('cafes')` and then using the `places.html` file will render all of the places found in campus, matching this category
