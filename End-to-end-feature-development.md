@@ -38,19 +38,19 @@ var places = [
   {
     id: 1,
     name: 'George Moore Cafe',
-    descirption: 'Caffeteria which also has meal deals.',
+    description: 'Caffeteria which also has meal deals.',
     tags: ['coffee', 'caffeteria', 'meal deal', 'cafe']
   },
   {
     id: 2,
     name: 'George Moore Canteen',
-    descirption: 'The one and only student canteen in GCU. Has options for breakfast and lunch and also offers a great coffee',
+    description: 'The one and only student canteen in GCU. Has options for breakfast and lunch and also offers a great coffee',
     tags: ['coffee', 'caffeteria', 'cafe', 'lunch', 'breakfast', 'canteen']
   },
   {
     id: 3,
     name: 'Saltire Centre Cafe',
-    descirption: 'Caffeteria with option for a quick snack',
+    description: 'Caffeteria with option for a quick snack',
     tags: ['coffee', 'caffeteria', 'cafe', 'snack']
   }
 ]
