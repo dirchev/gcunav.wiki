@@ -1,6 +1,6 @@
-# End to end feature development
-
 Here is an example on how to implement a feature - including setting up the server side code + implementing the UI.
+
+:warning: **see code edits here** https://github.com/dirchev/gcunav/pull/2/files
 
 ## Feature description
 
