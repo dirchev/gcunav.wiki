@@ -114,7 +114,7 @@ module.exports = function (helpers) {
 
         // choose the view and pass data
         res.view = 'search-place'
-        res.viewData = {places: places}
+        res.viewData = {places: places, searchText: text}
 
         // go to the next handler
         next()
@@ -159,7 +159,7 @@ First, we need to create the search place form. Using [Bootstrap](http://getboot
   <div class="panel-body">
     <form class="form" action="/search-place" method="GET">
       <div class="form-group">
-        <input type="text" class="form-control" name="text" placeholder="Search a place" />
+        <input type="text" class="form-control" value="<%= searchText %>" name="text" placeholder="Search a place" />
       </div>
       <button type="submit" class="btn btn-primary">Search</button>
     </form>
@@ -167,7 +167,36 @@ First, we need to create the search place form. Using [Bootstrap](http://getboot
 </div>
 ```
 
-Which is basically a panel, containing the heading `Search a place` and a form with input and submit button. Here is how it looks:
+Which is basically a panel, containing the heading `Search a place` and a form with input and submit button. The value of the input is the search text (if there is one). Here is how it looks:
 
 ![screenshot](http://i.imgur.com/FBtRbto.png)
 
+Everytime you type a text and press `submit` the page is changed to `search-query?text=<your text here>`, which for now renders the same page. So lets add a functionality to show the results
+
+## Showing results
+
+We can use Bootstraps' lists to show all of the results. We know that they are in a variable called `places`. Here is the updated panel:
+
+```html
+      <div class="panel panel-primary">
+        <div class="panel-heading">Search a place</div>
+        <div class="panel-body">
+          <form class="form" action="/search-place" method="GET">
+            <div class="form-group">
+              <input type="text" value="<%= searchText %>" class="form-control" name="text" placeholder="Search a place" />
+            </div>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+        <% if (typeof places !== 'undefined') { %>
+          <div class="list-group">
+            <% places.forEach(function (place) { %>
+              <div class="list-group-item">
+                <h4 class="list-group-item-heading"><%= place.name %></h4>
+                <p class="list-group-item-text"><%= place.description %></p>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+```
