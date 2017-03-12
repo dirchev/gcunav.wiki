@@ -178,25 +178,25 @@ Everytime you type a text and press `submit` the page is changed to `search-quer
 We can use Bootstraps' lists to show all of the results. We know that they are in a variable called `places`. Here is the updated panel:
 
 ```html
-      <div class="panel panel-primary">
-        <div class="panel-heading">Search a place</div>
-        <div class="panel-body">
-          <form class="form" action="/search-place" method="GET">
-            <div class="form-group">
-              <input type="text" value="<%= searchText %>" class="form-control" name="text" placeholder="Search a place" />
-            </div>
-            <button type="submit" class="btn btn-primary">Search</button>
-          </form>
-        </div>
-        <% if (typeof places !== 'undefined') { %>
-          <div class="list-group">
-            <% places.forEach(function (place) { %>
-              <div class="list-group-item">
-                <h4 class="list-group-item-heading"><%= place.name %></h4>
-                <p class="list-group-item-text"><%= place.description %></p>
-              </div>
-            <% }) %>
-          </div>
-        <% } %>
+<div class="panel panel-primary">
+  <div class="panel-heading">Search a place</div>
+  <div class="panel-body">
+    <form class="form" action="/search-place" method="GET">
+      <div class="form-group">
+        <input type="text" value="<%= searchText %>" class="form-control" name="text" placeholder="Search a place" />
       </div>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
+  <% if (typeof places !== 'undefined') { %>
+    <div class="list-group">
+      <% places.forEach(function (place) { %>
+        <div class="list-group-item">
+          <h4 class="list-group-item-heading"><%= place.name %></h4>
+          <p class="list-group-item-text"><%= place.description %></p>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
 ```
