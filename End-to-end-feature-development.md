@@ -133,7 +133,7 @@ var text = req.query.text || ''
 All of the query parameters are located in the `req.query` variable. This means that if we have for example `?name=Dimitar&age=21` the `req.query` will have 2 properties - `name` which will be `Dimitar` and `age` which will be `21`.
 
 In our case the query part of the URL is `?text=something`, so in order to get the value of `text` we have to get `req.query.text`
-The `|| ''` means `or ''` which specifies that if there is noting in the `text` property - we assume the search text is `''` (empty string). There is much more happening on a lower lever, but this is one way to specify a default value in JS.
+The `|| ''` means `or ''` which specifies that if there is noting in the `text` property - we assume the search text is `''` (empty string). There is much more happening on a lower lever, but this is one way to specify a default value in JS. **When there is `''` for the text prop, the search method will return all of the places**
 
 ```js
 var places = Place.search(text)
@@ -200,3 +200,9 @@ We can use Bootstraps' lists to show all of the results. We know that they are i
   <% } %>
 </div>
 ```
+
+And here are some screenshots:
+
+![no search text](http://i.imgur.com/cUeCnSs.png)
+![with search text](http://i.imgur.com/qXLfwue.png)
+![with search text 2](http://i.imgur.com/NQL4RDP.png)
