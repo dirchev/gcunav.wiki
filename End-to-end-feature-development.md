@@ -107,7 +107,7 @@ module.exports = function (helpers) {
     'GET /': [
       function (req, res, next) {
         // get the text parameter
-        var text = req.query.text
+        var text = req.query.text || ''
 
         // get places by search text
         var places = Place.search(text)
@@ -127,12 +127,13 @@ module.exports = function (helpers) {
 You can see on the 1st line we have required the `places.js` module we just created. I will skip the explanation of the `module.exports` purpose here, because it is not that important at the moment. The important part is the function passed to `GET /`.
 
 ```js
-var text = req.query.text
+var text = req.query.text || ''
 ```
 
 All of the query parameters are located in the `req.query` variable. This means that if we have for example `?name=Dimitar&age=21` the `req.query` will have 2 properties - `name` which will be `Dimitar` and `age` which will be `21`.
 
 In our case the query part of the URL is `?text=something`, so in order to get the value of `text` we have to get `req.query.text`
+The `|| ''` means `or ''` which specifies that if there is noting in the `text` property - we assume the search text is `''` (empty string). There is much more happening on a lower lever, but this is one way to specify a default value in JS.
 
 ```js
 var places = Place.search(text)
@@ -146,4 +147,27 @@ and we are done with the server part!
 
 # Implementing the UI
 
-We need to create
+We need to implement the view, that will be used for place searching. We specified the name `search-place`, so we need to create a file `client/views/search-place.ejs`.
+
+## The form
+
+First, we need to create the search place form. Using [Bootstrap](http://getbootstrap.com) we have
+
+```html
+<div class="panel panel-primary">
+  <div class="panel-heading">Search a place</div>
+  <div class="panel-body">
+    <form class="form" action="/search-place" method="GET">
+      <div class="form-group">
+        <input type="text" class="form-control" name="text" placeholder="Search a place" />
+      </div>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </div>
+</div>
+```
+
+Which is basically a panel, containing the heading `Search a place` and a form with input and submit button. Here is how it looks:
+
+![screenshot](http://i.imgur.com/FBtRbto.png)
+
