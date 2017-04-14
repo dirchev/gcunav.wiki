@@ -79,3 +79,13 @@ Example file (username `admin` and password `password`)
 ```htpasswd
 admin:password
 ```
+
+## Project Start
+
+In order to run the server, a command has to be executed. It creates connections to the database and sets up an HTTP server, listening on port `3000` or port, that is specified from the environment.
+
+```bash
+node index.js
+```
+
+END OF FILE
